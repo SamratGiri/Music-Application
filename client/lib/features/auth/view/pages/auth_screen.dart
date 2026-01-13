@@ -8,41 +8,42 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class AuthScreen extends ConsumerWidget {
-  AuthScreen({super.key});
-
-  late final TextEditingController usernameController = TextEditingController();
-  late final TextEditingController emailController = TextEditingController();
-
-  late final TextEditingController passwordController = TextEditingController();
+  const AuthScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final mode = ref.watch(authModeProvider);
     return Scaffold(
-      body: SafeArea(
-        child: Container(
-          margin: EdgeInsets.only(top: 50),
-          alignment: Alignment.center,
+      body: SingleChildScrollView(
+        child: SafeArea(
+          child: Container(
+            margin: EdgeInsets.only(top: 10),
+            alignment: Alignment.center,
 
-          child: Column(
-            children: [
-              Text('data'),
-              Text(
-                'An all excess experience',
-                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 25),
-              ),
-              SizedBox(height: 10),
-              AuthToggle(),
+            child: Column(
+              children: [
+                Image.asset('assets/images/music_logo.jpg', height: 120),
+                Text(
+                  'An all excess experience',
+                  style: TextStyle(
+                    fontStyle: FontStyle.italic,
+                    fontWeight: FontWeight.w300,
+                    fontSize: 25,
+                  ),
+                ),
+                SizedBox(height: 30),
+                AuthToggle(),
 
-              AnimatedSwitcher(
-                duration: const Duration(milliseconds: 100),
-                switchInCurve: Curves.easeOut,
-                switchOutCurve: Curves.easeIn,
-                child: mode == AuthMode.signup
-                    ? const SignupForm()
-                    : LoginForm(),
-              ),
-            ],
+                AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 100),
+                  switchInCurve: Curves.easeOut,
+                  switchOutCurve: Curves.easeIn,
+                  child: mode == AuthMode.signup
+                      ? const SignupForm()
+                      : LoginForm(),
+                ),
+              ],
+            ),
           ),
         ),
       ),

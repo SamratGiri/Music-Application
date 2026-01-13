@@ -2,7 +2,7 @@
 import 'package:flutter/material.dart';
 
 class CustomField extends StatelessWidget {
-   final TextEditingController? controller;
+  final TextEditingController? controller;
   final String hintText;
   final IconData? prefixIcon;
   final bool obscureText;
@@ -22,16 +22,15 @@ class CustomField extends StatelessWidget {
 
       decoration: InputDecoration(
         hintText: hintText,
-        
+        hintStyle: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
 
-        prefixIcon: prefixIcon != null ? Icon(prefixIcon, ) : null,
+        prefixIcon: prefixIcon != null ? Icon(prefixIcon) : null,
         filled: true,
-        fillColor: Colors.grey.shade300
-        ,border: OutlineInputBorder(
+        fillColor: Colors.grey.shade200,
+        border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(22),
-          borderSide: BorderSide.none
-
-        )
+          borderSide: BorderSide.none,
+        ),
       ),
     );
   }

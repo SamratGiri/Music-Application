@@ -16,7 +16,6 @@ class AuthToggle extends ConsumerWidget {
       height: 52,
       margin: const EdgeInsets.symmetric(horizontal: 24),
       decoration: BoxDecoration(
-        // Modern glassmorphism-style background
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
