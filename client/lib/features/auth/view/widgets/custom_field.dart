@@ -1,0 +1,38 @@
+// ignore_for_file: public_member_api_docs, sort_constructors_first
+import 'package:flutter/material.dart';
+
+class CustomField extends StatelessWidget {
+   final TextEditingController? controller;
+  final String hintText;
+  final IconData? prefixIcon;
+  final bool obscureText;
+  const CustomField({
+    super.key,
+    this.controller,
+    required this.hintText,
+    required this.prefixIcon,
+    required this.obscureText,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return TextFormField(
+      controller: controller,
+      obscureText: obscureText,
+
+      decoration: InputDecoration(
+        hintText: hintText,
+        
+
+        prefixIcon: prefixIcon != null ? Icon(prefixIcon, ) : null,
+        filled: true,
+        fillColor: Colors.grey.shade300
+        ,border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(22),
+          borderSide: BorderSide.none
+
+        )
+      ),
+    );
+  }
+}
