@@ -12,4 +12,9 @@ DATABASE_URI = os.getenv("DATABASE_URI")
 engine= create_engine(DATABASE_URI)
 SessionLocal = sessionmaker(autocommit= False, autoflush= False, bind = engine)
 
-db= SessionLocal()
+def get_db():
+    db = SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()
