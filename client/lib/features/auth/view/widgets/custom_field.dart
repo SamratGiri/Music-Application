@@ -11,7 +11,7 @@ class CustomField extends StatelessWidget {
     this.controller,
     required this.hintText,
     required this.prefixIcon,
-    required this.obscureText,
+    this.obscureText = false,
   });
 
   @override
@@ -19,6 +19,12 @@ class CustomField extends StatelessWidget {
     return TextFormField(
       controller: controller,
       obscureText: obscureText,
+      validator: (val) {
+        if (val!.isEmpty) {
+          return '$hintText is missing';
+        }
+        return null;
+      },
 
       decoration: InputDecoration(
         hintText: hintText,

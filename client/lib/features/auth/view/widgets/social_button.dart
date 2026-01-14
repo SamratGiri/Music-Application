@@ -7,20 +7,18 @@ class SocialButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ElevatedButton(
-      onPressed: () {},
-
-      style: ElevatedButton.styleFrom(
-        backgroundColor: Colors.white,
-        foregroundColor: Colors.white,
-        elevation: 0,
-
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(24),
-          side: BorderSide(color: Colors.white),
-        ),
+    return Container(
+      height: 50,
+      width: 50,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        border: Border.all(color: Colors.grey.shade300),
       ),
-      child: Image.asset(image, height: 30, width: 30),
+      child: IconButton(
+        onPressed: () {},
+        icon: Image.asset(image),
+        padding: EdgeInsets.all(8),
+      ),
     );
   }
 }
